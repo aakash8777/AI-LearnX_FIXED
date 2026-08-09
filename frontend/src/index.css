@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f8fc;color:#0f172a}
+*{box-sizing:border-box}
+.dark-panel{background:linear-gradient(135deg,#08111f,#102a43 55%,#173b56)}
+.gradient-text{background:linear-gradient(90deg,#22d3ee,#8b5cf6);-webkit-background-clip:text;color:transparent}
+.btn{@apply rounded-xl px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-50}
+.card{@apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm}
+input,textarea,select{outline:none}

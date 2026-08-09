@@ -1,0 +1,5 @@
+import React,{useState}from"react";
+import api from"../api/axios";
+export default function AiFlashcards(){const[topic,setTopic]=useState("Machine Learning"),[cards,setCards]=useState([]),[busy,setBusy]=useState(false),[msg,setMsg]=useState("");
+ async function generate(){setBusy(true);try{setCards((await api.post("/ai/flashcards",{topic,count:8})).data.cards||[])}catch(e){setMsg(e.response?.data?.message||"Generation failed")}finally{setBusy(false)}}
+ return <main className="max-w-5xl mx-auto p-6"><h1 className="text-3xl font-black">AI Flashcards</h1><div className="card mt-5 flex gap-2"><input className="flex-1 border rounded-xl p-3" value={topic} onChange={e=>setTopic(e.target.value)}/><button className="btn bg-slate-900 text-white" onClick={generate}>{busy?"Generating...":"Generate"}</button></div>{msg&&<p className="mt-4 text-red-600">{msg}</p>}<div className="grid md:grid-cols-2 gap-4 mt-5">{cards.map((c,i)=><div className="card min-h-36" key={i}><small className="text-violet-600 font-bold">CARD {i+1}</small><h3 className="font-bold mt-2">{c.front}</h3><p className="text-slate-600 mt-3">{c.back}</p></div>)}</div></main>}

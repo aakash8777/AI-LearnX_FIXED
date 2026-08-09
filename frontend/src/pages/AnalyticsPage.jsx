@@ -1,0 +1,4 @@
+import React,{useEffect,useState}from"react";
+import api from"../api/axios";
+export default function AnalyticsPage(){const[stats,setStats]=useState({});const[error,setError]=useState("");useEffect(()=>{api.get("/analytics").then(r=>setStats(r.data)).catch(e=>setError(e.response?.data?.message||"Unable to load analytics"))},[]);
+ return <main className="max-w-6xl mx-auto p-6"><h1 className="text-3xl font-black">Analytics</h1><p className="text-slate-500 mt-2">AI-LearnX activity snapshot.</p>{error&&<p className="text-red-600 mt-4">{error}</p>}<div className="grid md:grid-cols-4 gap-4 mt-6">{Object.entries(stats).map(([key,value])=><div className="card" key={key}><b className="text-3xl">{value}</b><p className="text-slate-500 mt-2 capitalize">{key.replaceAll("_"," ")}</p></div>)}</div></main>}
